@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block title %}@{{ user_profile.username }}'s Profile{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <!-- Profile Card -->
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body text-center">
+      <!-- Avatar -->
+      <img 
+        src="https://ui-avatars.com/api/?name={{ user_profile.username }}&background=random&size=120"
+        class="rounded-circle mb-3 shadow-sm"
+        alt="{{ user_profile.username }}'s Profile Picture"
+      >
+
+      <!-- Username -->
+      <h3 class="text-primary fw-bold">@{{ user_profile.username }}</h3>
+
+      <!-- Email -->
+      {% if user_profile.email %}
+        <p class="text-muted mb-1">{{ user_profile.email }}</p>
+      {% endif %}
+
+      <!-- Join Date -->
+      <p class="text-secondary small">
+        Joined on {{ user_profile.date_joined|date:"F j, Y" }}
+      </p>
+
+      <!-- Edit button only for self -->
+      {% if user_profile == user %}
+        <a href="{% url 'edit_profile' %}" class="btn btn-outline-success mt-2 px-4">
+          ✏️ Edit Profile
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- User Tweets -->
+  <div class="mt-5">
+    <h4 class="text-success fw-bold mb-3 text-center">
+      {{ user_profile.username }}'s Recent Tweets 🐦
+    </h4>
+
+    {% if tweets %}
+      {% for tweet in tweets %}
+        <div class="card mb-3 shadow-sm">
+          {% if tweet.photo %}
+            <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet photo">
+          {% endif %}
+          <div class="card-body">
+            <p class="card-text mb-1">{{ tweet.text }}</p>
+            <small class="text-muted">Posted on {{ tweet.created_at|date:"M d, Y H:i" }}</small>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-info text-center rounded-3 shadow-sm">
+        No tweets yet 😅
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}
+  Tweet List
+{% endblock  %}
+
+{% block content %}
+  
+<a class="btn btn-primary" href="{% url 'create_tweet' %}"> Create a new tweet</a>
+<div class="container row gap-3">
+    
+    {% for tweet in tweets  %}
+        <div class="card" style="width: 18rem;">
+          
+  {% if tweet.photo %}
+  <img src="{{ tweet.photo.url }}" class="card-img-top" alt="Tweet photo">
+{% endif %}
+
+  <div class="card-body">
+    <h5 class="card-title">{{tweet.user.username}}</h5>
+    <p class="card-text">{{tweet.text}}</p>
+    
+   <!---jate edit delete button onno user access na pai --->
+    {% if tweet.user == user %}
+      <a href="{%url 'edit_tweet' tweet.id %}" class="btn btn-primary">edit</a>
+    <a href="{%url 'delete_tweet' tweet.id %}" class="btn btn-danger">delete</a>
+    {% endif %}
+      
+    
+  </div>
+</div>
+    {% endfor %}
+        
+</div>
+
+{% endblock  %}

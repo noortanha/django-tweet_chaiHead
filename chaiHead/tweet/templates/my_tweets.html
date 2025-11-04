@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block title %}My Tweets{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-primary mb-3">My Tweets</h3>
+
+  {% if tweets %}
+    {% for tweet in tweets %}
+      <div class="card mb-3 p-3">
+        <h5>{{ tweet.user.username }}</h5>
+        <p>{{ tweet.content }}</p>
+        <small class="text-muted">{{ tweet.created_at|date:"F j, Y, g:i a" }}</small>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert alert-info">You haven’t posted any tweets yet.</div>
+  {% endif %}
+</div>
+{% endblock %}
